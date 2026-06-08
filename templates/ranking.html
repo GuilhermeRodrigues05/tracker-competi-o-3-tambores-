@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Ranking — Três Tambores{% endblock %}
+
+{% block content %}
+
+<div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+    <div>
+        <div style="font-family:var(--font-disp); font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.2rem;">Classificação Oficial</div>
+        <h1 style="font-family:var(--font-disp); font-weight:900; font-size:clamp(1.75rem, 5vw, 2.5rem); text-transform:uppercase; letter-spacing:0.02em;">Ranking Geral</h1>
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="/api/export/csv"   class="btn btn-ghost btn-sm" target="_blank">CSV</a>
+        <a href="/api/export/excel" class="btn btn-ghost btn-sm" target="_blank">Excel</a>
+        <a href="/api/export/pdf"   class="btn btn-primary btn-sm" target="_blank">PDF</a>
+    </div>
+</div>
+
+<div class="panel">
+    <!-- table-wrap enables horizontal scroll on mobile instead of breaking layout -->
+    <div class="table-wrap">
+        <table id="rankingTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Competidor</th>
+                    <th>Cavalo</th>
+                    <th>Categoria</th>
+                    <th>Bruto</th>
+                    <th>Pen.</th>
+                    <th>Final</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="7" style="text-align:center; color:var(--text-muted); padding:2.5rem;">
+                        Nenhum resultado registrado.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.addEventListener('load', () => {
+        App.initRanking();
+        App.fetchRanking();
+    });
+</script>
+{% endblock %}

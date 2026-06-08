@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Três Tambores{% endblock %}
+
+{% block content %}
+
+<!-- Status pill -->
+<div class="text-center">
+    <span class="pill pill-idle" id="raceStatus">Aguardando</span>
+</div>
+
+<!-- Competitor info -->
+<div class="comp-block mt-1">
+    <div class="comp-name" id="compName">—</div>
+    <div class="comp-sub">
+        <span id="compHorse">—</span>
+        <span class="sep">·</span>
+        <span id="compCategory">—</span>
+    </div>
+</div>
+
+<!-- Timer (fluid scale: phone → TV) -->
+<div class="timer-wrap">
+    <div class="timer-value" id="mainTimer">00:00.000</div>
+    <div class="timer-penalty d-none" id="penaltyAlert"></div>
+</div>
+
+<!-- Top 3 podium -->
+<div class="podium-row">
+    <div class="podium-card p1">
+        <span class="podium-medal">🥇</span>
+        <div class="podium-time" id="rank1Time">—</div>
+        <div class="podium-name" id="rank1Name">—</div>
+    </div>
+    <div class="podium-card p2">
+        <span class="podium-medal">🥈</span>
+        <div class="podium-time" id="rank2Time">—</div>
+        <div class="podium-name" id="rank2Name">—</div>
+    </div>
+    <div class="podium-card p3">
+        <span class="podium-medal">🥉</span>
+        <div class="podium-time" id="rank3Time">—</div>
+        <div class="podium-name" id="rank3Name">—</div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.addEventListener('load', () => {
+        App.initDashboard();
+        App.fetchState();
+        App.fetchRanking();
+    });
+</script>
+{% endblock %}

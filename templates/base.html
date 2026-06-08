@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport-fit=cover é obrigatório para safe-area-inset no iPhone funcionar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0907">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>{% block title %}Três Tambores{% endblock %}</title>
+    <meta name="description" content="Sistema profissional de cronometragem para provas de Três Tambores">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@700;800&display=swap">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+<div class="page">
+    <!-- ── Top header (tablet / desktop) ── -->
+    <header class="site-header">
+        <a href="/" class="brand">
+            <div class="brand-icon"></div>
+            <span class="brand-name">Três <span>Tambores</span></span>
+        </a>
+        <nav class="site-nav">
+            <a href="/"         class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+            <a href="/operador" class="{% if request.path == '/operador' %}active{% endif %}">Operador</a>
+            <a href="/ranking"  class="{% if request.path == '/ranking' %}active{% endif %}">Ranking</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<!-- ── Bottom nav — mobile only (positioned OUTSIDE .page so overflow não afeta) ── -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+
+        <a href="/" class="bnav-item {% if request.path == '/' %}active{% endif %}" aria-label="Dashboard">
+            <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="bnav-label">Dashboard</span>
+        </a>
+
+        <a href="/operador" class="bnav-item {% if request.path == '/operador' %}active{% endif %}" aria-label="Operador">
+            <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span class="bnav-label">Operador</span>
+        </a>
+
+        <a href="/ranking" class="bnav-item {% if request.path == '/ranking' %}active{% endif %}" aria-label="Ranking">
+            <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/>
+            </svg>
+            <span class="bnav-label">Ranking</span>
+        </a>
+
+    </div>
+</nav>
+
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

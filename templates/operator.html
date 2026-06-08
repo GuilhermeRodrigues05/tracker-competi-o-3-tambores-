@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Operador — Três Tambores{% endblock %}
+
+{% block content %}
+
+<!-- Mobile: tab switcher (hidden on desktop via CSS) -->
+<div class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="tab-cadastro" onclick="App.switchTab('cadastro')" role="tab">Cadastrar</button>
+    <button class="tab-btn"        id="tab-prova"    onclick="App.switchTab('prova')"    role="tab">Prova</button>
+</div>
+
+<div class="cols-2">
+
+    <!-- ── Cadastro ─────────────────────────── -->
+    <div class="panel tab-panel active" id="panel-cadastro">
+        <div class="panel-title">Cadastrar Competidor</div>
+        <form id="formCadastro">
+            <div class="field">
+                <label>Nome do Competidor</label>
+                <input type="text" id="cadNome" placeholder="Ex: João da Silva" required autocomplete="name">
+            </div>
+            <div class="field">
+                <label>Nome do Cavalo</label>
+                <input type="text" id="cadCavalo" placeholder="Ex: Trovão Negro" required>
+            </div>
+            <div class="field">
+                <label>Categoria</label>
+                <input type="text" id="cadCategoria" placeholder="Ex: Aberta, Mirim, Senior" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Salvar Cadastro</button>
+        </form>
+    </div>
+
+    <!-- ── Controle da Prova ─────────────────── -->
+    <div class="panel tab-panel" id="panel-prova">
+        <div class="panel-title">Controle da Prova</div>
+
+        <div class="field">
+            <label>Competidor</label>
+            <select id="selectCompetidor">
+                <option value="">Selecione...</option>
+            </select>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 0.5rem;">
+            <span class="pill pill-idle" id="opStatus">Aguardando</span>
+        </div>
+
+        <div class="op-timer" id="opTimer">00:00.000</div>
+        <div class="timer-penalty d-none text-center mb-1" id="opPenaltyAlert"></div>
+
+        <div class="cols-2">
+            <button class="btn btn-primary" onclick="App.prepareRace()">Preparar Prova</button>
+            <button class="btn btn-ghost"   onclick="App.cancelRace()">Cancelar</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="panel-title">Penalidades</div>
+        <div class="cols-3">
+            <button class="btn btn-warn btn-sm" onclick="App.addPenalty(5)">+5 seg</button>
+            <button class="btn btn-warn btn-sm" onclick="App.addPenalty(10)">+10 seg</button>
+            <button class="btn btn-danger btn-sm" onclick="App.addPenalty(0, true)">DQ</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="dev-box">
+            <div class="dev-label">🔧 Simulação de Sensor (Dev)</div>
+            <button class="btn btn-ghost btn-sm btn-full" onclick="App.triggerMockSensor()">Simular Passagem</button>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.addEventListener('load', () => {
+        App.initOperator();
+        App.fetchCompetidores();
+        App.fetchState();
+    });
+</script>
+{% endblock %}

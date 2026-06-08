@@ -1,0 +1,13 @@
+[Unit]
+Description=Sistema de Cronometragem Três Tambores
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/tres-tambores
+ExecStart=/home/pi/tres-tambores/venv/bin/python app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
